@@ -2,6 +2,10 @@
 ```
 GET _cluster/health/
 ```
+### Show index mapping
+```
+GET /{index-name}/_mapping
+```
 ### Create snapshots
 ```
 PUT /_snapshot/repository_name/snapshot-indexname-2020/
@@ -17,7 +21,7 @@ PUT /_snapshot/repository_name/snapshot-indexname-2020/
 ```
 ### Show snapshot information
 ```
-GET /_snapshot
+GET /_snapshot/_all
 ```
 ### Show taken snapshots in specific repository
 ```
@@ -45,4 +49,8 @@ PUT /{index-name}-*/_settings
 {
   "index.allocation.max_retries": "10"
 }
+```
+### The size of the cache (in bytes) and the number of evictions per indexes
+```
+GET /_stats/request_cache?human
 ```
